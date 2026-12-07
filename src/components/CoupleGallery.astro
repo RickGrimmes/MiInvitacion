@@ -1,6 +1,31 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
+
 // Galería editorial de fotos para la pareja (Ricardo & Kiara)
 // Paleta Verde & Dorado (#608B56, #A3C184, #DCD888, #E6DEA6 y Dorado #C5A059)
+
+function resolveLocalPhoto(index: number): string {
+  const extensions = ['jpeg', 'jpg', 'png', 'webp'];
+  const publicDir = path.resolve(process.cwd(), 'public');
+  const folders = ['images', ''];
+
+  for (const folder of folders) {
+    for (const ext of extensions) {
+      const fileName = `img${index}.${ext}`;
+      const candidatePath = folder
+        ? path.join(publicDir, folder, fileName)
+        : path.join(publicDir, fileName);
+      if (fs.existsSync(candidatePath)) {
+        return folder ? `/${folder}/${fileName}` : `/${fileName}`;
+      }
+    }
+  }
+
+  return `/images/img${index}.jpeg`;
+}
+
+const photoPaths = [1, 2, 3, 4, 5, 6].map((n) => resolveLocalPhoto(n));
 
 interface PhotoItem {
   url: string;
@@ -15,9 +40,9 @@ interface PhotoItem {
 
 const defaultPhotos: PhotoItem[] = [
   {
-    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1080&auto=format&fit=crop&q=80',
-    gridUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80',
-    thumbUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=240&auto=format&fit=crop&q=75',
+    url: photoPaths[0],
+    gridUrl: photoPaths[0],
+    thumbUrl: photoPaths[0],
     caption: 'El Comienzo de Todo',
     subtitle: 'Nuestra Historia',
     quote: 'Desde el primer instante supimos que nuestros caminos estaban destinados a encontrarse y caminar juntos.',
@@ -25,9 +50,9 @@ const defaultPhotos: PhotoItem[] = [
     thumbTilt: '-rotate-3',
   },
   {
-    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1080&auto=format&fit=crop&q=80',
-    gridUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80',
-    thumbUrl: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=240&auto=format&fit=crop&q=75',
+    url: photoPaths[1],
+    gridUrl: photoPaths[1],
+    thumbUrl: photoPaths[1],
     caption: 'La Promesa',
     subtitle: 'Un Sí Para Siempre',
     quote: 'Entre risas, sueños compartidos y miradas cómplices, decidimos construir una vida entera tomados de la mano.',
@@ -35,9 +60,9 @@ const defaultPhotos: PhotoItem[] = [
     thumbTilt: 'rotate-2',
   },
   {
-    url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1080&auto=format&fit=crop&q=80',
-    gridUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600&auto=format&fit=crop&q=80',
-    thumbUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=240&auto=format&fit=crop&q=75',
+    url: photoPaths[2],
+    gridUrl: photoPaths[2],
+    thumbUrl: photoPaths[2],
     caption: 'Caminando Juntos',
     subtitle: 'Nuestro Nuevo Capítulo',
     quote: 'El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección.',
@@ -45,9 +70,9 @@ const defaultPhotos: PhotoItem[] = [
     thumbTilt: '-rotate-2',
   },
   {
-    url: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1080&auto=format&fit=crop&q=80',
-    gridUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&auto=format&fit=crop&q=80',
-    thumbUrl: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=240&auto=format&fit=crop&q=75',
+    url: photoPaths[3],
+    gridUrl: photoPaths[3],
+    thumbUrl: photoPaths[3],
     caption: 'Por Toda la Eternidad',
     subtitle: 'Celebrando el Amor',
     quote: 'Hoy damos el paso más hermoso de nuestras vidas y queremos que seas testigo de nuestra felicidad.',
@@ -55,9 +80,9 @@ const defaultPhotos: PhotoItem[] = [
     thumbTilt: 'rotate-3',
   },
   {
-    url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1080&auto=format&fit=crop&q=80',
-    gridUrl: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
-    thumbUrl: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=240&auto=format&fit=crop&q=75',
+    url: photoPaths[4],
+    gridUrl: photoPaths[4],
+    thumbUrl: photoPaths[4],
     caption: 'Nuestra Complicidad',
     subtitle: 'Cada Instante Contigo',
     quote: 'Cada momento a tu lado se convierte en un recuerdo inolvidable que guardamos en el corazón.',
@@ -65,9 +90,9 @@ const defaultPhotos: PhotoItem[] = [
     thumbTilt: '-rotate-2',
   },
   {
-    url: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=1080&auto=format&fit=crop&q=80',
-    gridUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&auto=format&fit=crop&q=80',
-    thumbUrl: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=240&auto=format&fit=crop&q=75',
+    url: photoPaths[5],
+    gridUrl: photoPaths[5],
+    thumbUrl: photoPaths[5],
     caption: 'Un Mismo Destino',
     subtitle: 'Hacia el Altar',
     quote: 'Dos vidas, dos historias y un mismo camino que hoy unimos para siempre.',
