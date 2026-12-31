@@ -440,22 +440,18 @@
       src: '/music/the-princess.mp3?v=4',
     },
     {
-      title: 'Canon in D',
-      artist: 'Johann Pachelbel (Piano & Cuerdas)',
-      duration: '0:20',
-      src: '/music/canon-in-d.wav',
+      title: 'Rock With You',
+      artist: 'Michael Jackson',
+      duration: '0:40',
+      maxDuration: 40,
+      src: '/music/rock-with-you.mp3',
     },
     {
-      title: 'Acoustic Romance',
-      artist: 'Guitarra Acústica & Piano',
-      duration: '0:13',
-      src: '/music/acoustic-romance.wav',
-    },
-    {
-      title: 'Clair de Lune',
-      artist: 'Claude Debussy (Piano Solo)',
-      duration: '0:13',
-      src: '/music/clair-de-lune.wav',
+      title: 'Ma Belle Evangeline',
+      artist: 'La Princesa y el Sapo (Instrumental)',
+      duration: '0:40',
+      maxDuration: 40,
+      src: '/music/ma-belle-evangeline.mp3',
     },
   ];
 
@@ -798,15 +794,17 @@
     });
   }
 
-  loadTrack(0);
+  const initialTrackIndex = Math.floor(Math.random() * tracks.length);
+  loadTrack(initialTrackIndex);
 
-  // Preparar la primera pista en segundo plano una vez cargada la vista inicial para que inicie al instante al abrir la carta
+  // Preparar la pista inicial elegida al azar en segundo plano para que inicie al instante al abrir la carta
   window.addEventListener(
     'load',
     () => {
-      if (audio && (!audio.src || audio.src === '')) {
+      const activeTrack = tracks[currentTrackIndex];
+      if (audio && activeTrack && (!audio.src || audio.src === '')) {
         audio.preload = 'auto';
-        audio.src = tracks[0].src;
+        audio.src = activeTrack.src;
       }
     },
     { once: true }
